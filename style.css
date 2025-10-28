@@ -1,0 +1,332 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: #F5F5F5;
+    color: #022026;
+}
+
+/* ======= TOPO (Cabeçalho) ======= */
+.top-bar {
+    background-color: #124559;
+    color: #F5F5F5;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    height: 70px;
+    width: auto;
+}
+
+.top-bar h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* ======= BOTÕES (Abas) ======= */
+.Botoes {
+    display: flex;
+    justify-content: center;
+    width: 700px;
+    margin: 25px auto 0 auto;
+    gap: 10px;
+}
+
+/* Estilo PADRÃO (Inativo) para os botões */
+.Botoes button {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    background-color: #518EA6; 
+    color: #F5F5F5;
+}
+
+.pagina-tarefas .Botoes button.tarefas {
+    background-color: #93B3BF; 
+    color: #022026;
+}
+
+/* Mostra o botão 'notas' como ativo na página de notas */
+.pagina-notas .Botoes button.notas1 {
+    background-color: #93B3BF; 
+    color: #022026;
+}
+
+
+/* ======= ÁREA PRINCIPAL ======= */
+main {
+    padding: 0;
+}
+
+/* ======= Página Tarefas ======= */
+.tarefas {
+    background-color: #93B3BF;
+    border-radius: 0 0 12px 12px;
+    width: 700px;
+    padding: 25px;
+    margin: 0 auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.tarefas h2 {
+    font-size: 1.6rem;
+    color: #022026;
+    margin-bottom: 5px;
+}
+
+.data {
+    color: #022026;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.status {
+    text-align: right;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #022026;
+    margin-bottom: 15px;
+}
+
+/* ======= ADICIONAR TAREFA (Página Tarefas) ======= */
+.add-tarefa {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background-color: #e7eef0;
+}
+
+.add-tarefa input {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 5px;
+    outline: none;
+    background-color: #fff;
+    color: #022026;
+}
+
+.add-tarefa input::placeholder {
+    color: #7f8c8d;
+}
+
+.add-btn {
+    background-color: #022026;
+    color: #F5F5F5;
+    border: none;
+    font-size: 1.8rem;
+    font-weight: 600;
+    border-radius: 8px;
+    width: 44px;
+    height: 44px;
+    margin-left: 8px;
+    cursor: pointer;
+    line-height: 44px;
+}
+
+/* ======= Página Tarefas ======= */
+.lista-tarefas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarefa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    border: 1px solid #9db5ba;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.tarefa input[type="checkbox"] {
+    display: none;
+}
+
+.tarefa label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    color: #022f33;
+    cursor: pointer;
+}
+
+.tarefa label::before {
+    content: '';
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border: 2px solid #9db5ba;
+    border-radius: 6px;
+    margin-right: 12px;
+    transition: all 0.2s ease;
+}
+
+.tarefa input[type="checkbox"]:checked + label::before {
+    background: #022026;
+    border-color: #022026;
+    content: '✓';
+    color: #F5F5F5;
+    text-align: center;
+    line-height: 22px;
+    font-weight: bold;
+}
+
+.tarefa input[type="checkbox"]:checked + label {
+    color: #7f8c8d;
+    text-decoration: line-through;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #7f8c8d;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px;
+    line-height: 1;
+}
+
+/* ======= Página Notas ======= */
+
+.nota-area {
+    background-color: #93B3BF;
+    border-radius: 0 0 12px 12px;
+    width: 700px;
+    padding: 25px;
+    margin: 0 auto;
+    box-shadow: 0 4px 10px #0000000d;
+}
+
+.nota-area h2 {
+    font-size: 1.6rem;
+    color: #022026;
+    margin-bottom: 5px;
+}
+
+.nota-area .date {
+    color: #022026;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.nota-area textarea {
+    width: 100%;
+    height: 350px; /* Altura do CSS */
+    background-color: #e7eef0; /* Cor do input de tarefas */
+    border: none;
+    border-radius: 10px;
+    padding: 20px;
+    font-family: inherit;
+    font-size: 1rem; /* Tamanho do input de tarefas */
+    resize: vertical;
+    outline: none;
+    color: #022026;
+}
+
+.nota-area textarea::placeholder {
+    color: #7f8c8d;
+}
+
+/* ======= CALENDÁRIO (Compartilhado) ======= */
+.calendario {
+    background-color: #aec6cb;
+    border-radius: 12px;
+    width: 700px;
+    padding: 20px 25px;
+    margin: 25px auto;
+    text-align: center;
+    color: #022026;
+}
+
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #022026;
+    margin-bottom: 20px;
+}
+
+.cal-header button {
+    background-color: #022f33;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+    line-height: 35px;
+    cursor: pointer;
+}
+
+.cal-header h3 {
+    font-size: 1.5rem;
+}
+
+table#calendar {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 5px;
+    text-align: center;
+}
+
+table#calendar th {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding-bottom: 10px;
+    color: #022f33;
+}
+
+table#calendar td {
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 5px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+table#calendar td.inactive {
+    opacity: 0.4;
+    cursor: default;
+}
+
+table#calendar td.today {
+    outline: 2px solid #022f33;
+    outline-offset: -2px;
+}
+
+table#calendar td.active {
+    background: #022f33;
+    color: #F5F5F5;
+    font-weight: 700;
+}
+
+.msg {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #022f33;
+    opacity: 0.8;
+    margin-top: 15px;
+}
