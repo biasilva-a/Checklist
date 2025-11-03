@@ -10,13 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const tarefasBtn = document.querySelector('.Botoes .tarefas');
     const notasBtn = document.querySelector('.Botoes .notas1');
 
-    // --- ESTADO DO APLICATIVO ---
     let allTasks = {}; // Armazena todas as tarefas
     let allNotes = {}; // Armazena todas as notas
     let selectedDate = new Date();
     let calendarViewDate = new Date();
 
-    // --- SELETORES DA PÁGINA DE TAREFAS (tarefas.html) ---
     let headerDateString, taskCounter, addTaskForm, taskInput, taskAddBtn, taskList;
     if (isTarefasPage) {
         headerDateString = document.querySelector('.data');
@@ -27,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
         taskList = document.querySelector('.lista-tarefas');
     }
 
-    // --- SELETORES DA PÁGINA DE NOTAS (telanotas.html) ---
     let notesHeaderDate, notesTextarea;
     if (isNotasPage) {
         notesHeaderDate = document.querySelector('.nota-area .date');
@@ -111,7 +108,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- OUVINTES (Página de Tarefas) ---
     if (isTarefasPage) {
         taskAddBtn.addEventListener('click', handleAddTask);
         addTaskForm.addEventListener('submit', handleAddTask);
@@ -137,7 +133,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     
-    // --- OUVINTES (Página de Notas) ---
     if (isNotasPage) {
         // Salva a nota automaticamente enquanto você digita
         notesTextarea.addEventListener('input', () => {
@@ -145,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- FUNÇÕES DE TAREFAS ---
+    // FUNÇÕES DE TAREFAS 
 
     function handleAddTask(e) {
         e.preventDefault();
